@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fcfcfa;color:#494945;font:500 clamp(15px,1.2vw,19px)/1.4 system-ui,sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;margin:clamp(48px,16vh,180px) auto 0;width:min(92%,1160px);border-bottom:1px solid #deded9}
+a{display:flex;align-items:center;gap:.55em;position:relative;color:inherit;text-decoration:none;padding:20px 0;letter-spacing:-.025em}
+svg{width:1.3em;height:1.3em;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+i{width:1px;height:1em;background:#d5d5ce}
+a:hover,a[aria-current]{color:#6543ba}
+a[aria-current]{font-weight:650}
+a::after{content:"";position:absolute;bottom:-1px;left:0;right:0;background:currentColor;height:3px;transform:scaleX(0);transition:transform .18s}
+a[aria-current]::after{transform:scaleX(1)}
+a:focus-visible{outline:2px solid #6543ba;outline-offset:4px}
+main{margin:auto;width:min(92%,1160px)}
+@media(max-width:880px){
+nav{margin-top:7vh;flex-direction:column;align-items:stretch;width:86%;border:0}
+i{display:none}
+a{padding:16px 0;border-bottom:1px solid #deded9;font-size:17px;gap:14px}
+a::after{height:2px}
+}
+@media(prefers-reduced-motion:reduce){a::after{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Portfolio">
+<a href="#multiplayer"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M10.5 8 6.5 15M13.5 8l4 7M8 18h8"/></svg>Multiplayer Programming</a>
+<i aria-hidden="true"></i>
+<a href="#games"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-5 4-5Z M6 11h4M8 9v4M15 12h.2M18 10h.2"/></svg>Game Development</a>
+<i aria-hidden="true"></i>
+<a href="#art"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 14 18 3q3-2 3 2L11 16M11 16q0 6-9 5c4-2 1-9 7-7Z"/></svg>Visual Art</a>
+<i aria-hidden="true"></i>
+<a href="#music"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg>Music</a>
+<i aria-hidden="true"></i>
+<a href="#cv"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h5"/></svg>My CV</a>
+</nav>
+<main>
+<section data-category="multiplayer"></section>
+<section data-category="games" hidden></section>
+<section data-category="art" hidden></section>
+<section data-category="music" hidden></section>
+<section data-category="cv" hidden></section>
+</main>
+<script>
+const links = [...document.querySelectorAll('nav a')];
+function filterPortfolio(){
+  const current = links.find(link => link.hash === location.hash) || links[0];
+  for(const link of links){
+    if(link === current) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  for(const section of document.querySelectorAll('[data-category]')){
+    section.hidden = section.dataset.category !== current.hash.slice(1);
+  }
+}
+window.addEventListener('hashchange',filterPortfolio);
+filterPortfolio();
+</script>
+</body>
+</html>
