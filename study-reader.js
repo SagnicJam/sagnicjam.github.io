@@ -1,3 +1,93 @@
+// Shared portfolio appearance controls
+;(() => {
+  const root = document.documentElement
+  const system = matchMedia('(prefers-color-scheme: dark)')
+  const key = 'portfolio-theme'
+  const modes = ['Light', 'Dark', 'Auto']
+  let mode = 'Auto'
+  try { mode = localStorage.getItem(key) || mode } catch {}
+  const style = document.createElement('style')
+  style.textContent = `
+    html[data-theme=dark],html[data-theme=dark] body{color-scheme:dark;background:#1d1d20;color:#dedee5}
+    [data-theme=dark] :is(.music,.art,h1,h2,h3){color:#f1f0f6}
+    [data-theme=dark] :is(.meta,.sc,footer){color:#bcbac7}
+    [data-theme=dark] :is(nav,nav a,article,section,footer,.extras,.earlier,.course img){border-color:#414147}
+    [data-theme=dark] nav i{background:#48484f}
+    [data-theme=dark] :is(nav a:hover,nav a[aria-current],nav:not([aria-label]) a,main a:not(.cover,.video,.course,.art-row a),.art header a,.course span,small,footer a){color:#bfa8ff}
+    [data-theme=dark] a:focus-visible{outline-color:#bfa8ff}
+    body>nav{position:relative;padding-right:54px}
+    #appearance{position:absolute;right:0;top:-9px;z-index:10;--accent:#6543ba;--panel:#fff;--hover:#f1edfc;--line:#dedde4}
+    nav[aria-label] #appearance{top:calc(50% - 21px)}
+    [data-theme=dark] #appearance{--accent:#c8b5ff;--panel:#26262b;--hover:#373342;--line:#45454d}
+    #appearance button{display:flex;align-items:center;gap:12px;color:inherit;font:500 15px system-ui,sans-serif;border:0;background:transparent;border-radius:6px;cursor:pointer;padding:0 12px;width:100%;min-height:42px}
+    #appearance>button{justify-content:center;width:42px;padding:0;border-radius:50%}
+    #appearance svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    #appearance div{position:absolute;right:0;top:calc(100% + 4px);padding:5px;width:170px;border:1px solid var(--line);background:var(--panel);border-radius:10px;box-shadow:0 8px 26px #0002}
+    #appearance button:is(:hover,:focus-visible,[aria-expanded=true],[aria-pressed=true]){background:var(--hover);color:var(--accent)}
+    #appearance button:focus-visible{outline:2px solid var(--accent)}
+    #appearance button[aria-pressed=true]::after{content:'✓';margin-left:auto}
+    @media(max-width:880px){nav[aria-label] #appearance{top:0}body>nav[aria-label]{padding-right:46px}}
+    @media(max-width:400px){body>nav:not([aria-label]){gap:4px;font-size:13px;padding-right:42px}}
+  `
+  document.head.append(style)
+  const picker = document.createElement('div')
+  picker.id = 'appearance'
+  const paths = {
+    Light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>',
+    Dark:'<path fill="currentColor" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>',
+    Auto:'<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8"/>'
+  }
+  const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24">'+paths[name]+'</svg>'
+  picker.innerHTML = '<button type="button" aria-expanded="false" aria-controls="themes"></button><div id="themes" role="group" aria-label="Choose theme" hidden></div>'
+  const [toggle, panel] = picker.children
+  const choices = modes.map(name => {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.innerHTML = icon(name)+name
+    button.onclick = () => {
+      mode = name
+      try { localStorage.setItem(key, mode) } catch {}
+      render()
+      closePanel()
+      toggle.focus()
+    }
+    panel.append(button)
+    return button
+  })
+  function render(){
+    if (!modes.includes(mode)) mode = 'Auto'
+    const dark = mode === 'Dark' || (mode === 'Auto' && system.matches)
+    root.dataset.theme = dark ? 'dark' : 'light'
+    toggle.innerHTML = icon(dark ? 'Dark' : 'Light')
+    toggle.title = 'Theme: '+mode
+    toggle.setAttribute('aria-label', toggle.title)
+    choices.forEach((item,i) => item.setAttribute('aria-pressed', modes[i] === mode))
+  }
+  function closePanel(){panel.hidden = true; toggle.setAttribute('aria-expanded','false')}
+  toggle.onclick = () => {
+    if (!panel.hidden) return closePanel()
+    panel.hidden = false
+    toggle.setAttribute('aria-expanded','true')
+    choices[modes.indexOf(mode)].focus()
+  }
+  picker.onkeydown = e => {
+    if (e.key === 'Escape') {closePanel(); toggle.focus()}
+    if (['ArrowDown','ArrowUp'].includes(e.key)) {
+      e.preventDefault()
+      if (panel.hidden) return toggle.click()
+      choices[(choices.indexOf(e.target)+(e.key === 'ArrowDown'?1:2))%3].focus()
+    }
+  }
+  for(const type of ['pointerdown','focusin']) document.addEventListener(type,e=>{if(!picker.contains(e.target))closePanel()})
+  system.addEventListener('change',render)
+  window.addEventListener('storage',e=>{if(e.key===key || e.key===null){mode=e.newValue;render()}})
+  render()
+  const mount = () => document.querySelector('body>nav')?.append(picker)
+  if(document.body) mount()
+  else document.addEventListener('DOMContentLoaded',mount)
+})()
+
+;if (!document.currentScript?.hasAttribute("data-theme-only")) {
 (()=>{
 const dlg=document.createElement('dialog')
 if(!dlg.showModal)return
@@ -95,3 +185,5 @@ for(const link of document.querySelectorAll('a.zoom')){
  }
 }
 })()
+
+}
