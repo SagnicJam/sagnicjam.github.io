@@ -100,6 +100,13 @@ nav a{padding:10px 0;font-size:14px;gap:6px}
 .course img{width:100%;height:auto;border:1px solid #ebeae6;margin-bottom:6px}
 .course span{color:#6543ba;font-size:.85em;font-weight:600}
 .course:hover span{text-decoration:underline}
+
+.art .studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.art .studies h2{grid-column:1/-1;margin-bottom:2px}
+.art .studies .course{width:100%;min-width:0;align-content:start}
+.studies .course img{aspect-ratio:1.75;object-fit:contain;background:white}
+@media(max-width:850px){.art .studies{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.art .studies{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -129,7 +136,10 @@ nav a{padding:10px 0;font-size:14px;gap:6px}
 <div class="studies"><h2>Studies &amp; Process</h2>
 <a class="course" href="analytical-figure-drawing.html" target="_blank" rel="noopener">
 <img loading="lazy" src="figure-motion.webp" alt="Anatomical overlays and figure drawings">
-<strong>Figure Anatomy</strong><span>View process ↗</span></a></div>
+<strong>Figure Anatomy</strong><span>View process ↗</span></a>
+<a class="course" href="head-drawing-and-construction.html" target="_blank" rel="noopener">
+<img loading="lazy" src="head-week-03.webp" alt="Head construction and colour-coded facial muscles beside a reference photo">
+<strong>Head Anatomy</strong><span>View process ↗</span></a></div>
 </section>
 <section data-category="music" class="music" hidden>
 <p class="intro">I started a metal band in school and went on to form three more bands, exploring Hindi grunge and pop rock.</p>
