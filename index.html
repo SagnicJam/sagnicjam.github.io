@@ -111,21 +111,21 @@ nav a{padding:10px 0;font-size:14px;gap:6px}
 /* Solo performances — record sleeves */
 .solos h3{font-size:1em;font-weight:600;margin:1.4em 0 .7em;letter-spacing:-.02em}
 .sleeves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
-.sleeves.acoustic{grid-template-columns:repeat(2,minmax(0,1fr))}
-.music .sleeve{container-type:inline-size;display:block;overflow:hidden;border-radius:9px;aspect-ratio:16/9;background:linear-gradient(115deg,var(--paper) 30%,var(--label));isolation:isolate}
+.music .sleeve{container-type:inline-size;position:relative;display:block;overflow:hidden;border-radius:11px;aspect-ratio:1.46;isolation:isolate;background:#171619}
 .music .sleeve:hover{text-decoration:none}
 .sleeve:after{display:none}
-.sleeve .ink{position:absolute;inset:0;color:#1c1821;line-height:1;letter-spacing:0}
-.sleeve .artist,.sleeve .track,.sleeve .type{position:absolute;left:6%}
+.music .sleeve img{height:68%;object-position:center var(--crop);filter:brightness(var(--light))}
+.sleeve .listen{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);width:15%;aspect-ratio:1;border-radius:50%;background:#08070ac2;border:1px solid #ffffff59;display:grid;place-items:center}
+.sleeve .listen:before{content:'';width:36%;height:42%;margin-left:8%;background:white;clip-path:polygon(0 0,100% 50%,0 100%)}
+.sleeve:hover .listen{background:#09080b}
+.sleeve .ink{position:absolute;inset:68% 0 0;overflow:hidden;background:linear-gradient(115deg,var(--paper) 30%,color-mix(in srgb,var(--paper) 54%,var(--label)));color:#1c1821;line-height:1;letter-spacing:0}
+.sleeve .artist,.sleeve .track{position:absolute;left:6%}
 .sleeve .artist{top:14%;font:750 4cqw/1.1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em}
-.sleeve .track{top:29%;font:italic 700 11.3cqw/1.1 Georgia,serif;letter-spacing:-.055em}
-.sleeve .type{bottom:13%;display:flex;align-items:center;gap:2cqw;font:700 3.35cqw/1.1 system-ui,sans-serif;letter-spacing:.025em}
-.sleeve .type:before{content:'';width:9cqw;height:9cqw;background:#1c1821;border-radius:50%}
-.sleeve .type:after{content:'';position:absolute;left:3.55cqw;border:1.65cqw solid transparent;border-right:0;border-left:2.6cqw solid var(--paper)}
-.sleeve .disc{position:absolute;right:-17%;top:50%;transform:translateY(-50%);width:62%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:-1cqw 1.8cqw 3cqw #1a11204a,inset 0 0 0 1cqw #101016;background:repeating-radial-gradient(circle,transparent 0 .49cqw,#ffffff26 .55cqw,transparent .76cqw),conic-gradient(from 30deg,#100f15,#4c4852 12%,#111016 23%,#18181e 45%,#524f59 62%,#111017 75%,#100f15)}
-.disc b{display:grid;place-items:center;width:40%;aspect-ratio:1;border-radius:50%;background:var(--label);border:1cqw solid #101015;box-shadow:inset 0 0 0 1cqw var(--label),inset 0 0 0 1.25cqw #17131d;font:italic 900 8cqw/1 Georgia,serif;letter-spacing:-.1em;padding-right:.8cqw}
+.sleeve .track{top:38%;font:italic 700 10.2cqw/1.1 Georgia,serif;letter-spacing:-.025em}
+.sleeve .disc{position:absolute;right:-10%;top:60%;transform:translateY(-50%);width:37%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:-1cqw 1.8cqw 3cqw #1a11204a,inset 0 0 0 1cqw #101016;background:repeating-radial-gradient(circle,transparent 0 .49cqw,#ffffff26 .55cqw,transparent .76cqw),conic-gradient(from 30deg,#100f15,#4c4852 12%,#111016 23%,#18181e 45%,#524f59 62%,#111017 75%,#100f15)}
+.disc b{display:grid;place-items:center;width:40%;aspect-ratio:1;border-radius:50%;background:var(--label);border:1cqw solid #101015;box-shadow:inset 0 0 0 1cqw var(--label),inset 0 0 0 1.25cqw #17131d;font:italic 900 5cqw/1 Georgia,serif;letter-spacing:-.1em;padding-right:.8cqw}
 @media(prefers-reduced-motion:no-preference){.sleeve .disc{transition:transform .38s ease}.sleeve:is(:hover,:focus-visible) .disc{transform:translate(-4%,-50%) rotate(12deg)}}
-@media(max-width:800px){.sleeves,.sleeves.acoustic{grid-template-columns:1fr;max-width:540px;margin:auto}.solos h3{max-width:540px;margin-inline:auto}}
+@media(max-width:800px){.sleeves{grid-template-columns:1fr;max-width:540px;margin:auto}.solos h3{max-width:540px;margin-inline:auto}}
 </style>
 <script src="study-reader.js?v=theme1" data-theme-only></script>
 </head>
@@ -227,26 +227,19 @@ nav a{padding:10px 0;font-size:14px;gap:6px}
 <h3>Bass Guitar</h3>
 <div class="sleeves">
 <a class="sleeve" href="https://www.youtube.com/watch?v=jbCEIs1MdSE" style="--paper:#ffad82;--label:#ff784b" aria-label="Watch Vulfpeck – 1612 (bass cover) on YouTube">
-  <span class="ink" aria-hidden="true"><span class="disc"><b>V</b></span><span class="artist">Vulfpeck</span><span class="track">1612</span><span class="type">Bass cover</span></span>
+  <img src="https://i.ytimg.com/vi/jbCEIs1MdSE/hq2.jpg" alt="" style="--crop:50%;--light:1.24"><span class="listen" aria-hidden="true"></span>
+  <span class="ink" aria-hidden="true"><span class="disc"><b>V</b></span><span class="artist">Vulfpeck</span><span class="track">1612</span></span>
 </a>
 <a class="sleeve" href="https://www.youtube.com/watch?v=DNbl9K2OTME" style="--paper:#bcb0ff;--label:#9980fc" aria-label="Watch Jamiroquai – Runaway (bass cover) on YouTube">
-  <span class="ink" aria-hidden="true"><span class="disc"><b>J</b></span><span class="artist">Jamiroquai</span><span class="track">Runaway</span><span class="type">Bass cover</span></span>
+  <img src="https://i.ytimg.com/vi/DNbl9K2OTME/hq2.jpg" alt="" style="--crop:9%;--light:1.18"><span class="listen" aria-hidden="true"></span>
+  <span class="ink" aria-hidden="true"><span class="disc"><b>J</b></span><span class="artist">Jamiroquai</span><span class="track">Runaway</span></span>
 </a>
 <a class="sleeve" href="https://www.youtube.com/watch?v=Grw50TYgET8" style="--paper:#93dfcd;--label:#45c6ab" aria-label="Watch Richard Bona – Dina Lam (bass cover) on YouTube">
-  <span class="ink" aria-hidden="true"><span class="disc"><b>RB</b></span><span class="artist">Richard Bona</span><span class="track">Dina Lam</span><span class="type">Bass cover</span></span>
+  <img src="https://i.ytimg.com/vi/Grw50TYgET8/hqdefault.jpg" alt="" style="--crop:34%;--light:1.08"><span class="listen" aria-hidden="true"></span>
+  <span class="ink" aria-hidden="true"><span class="disc"><b>RB</b></span><span class="artist">Richard Bona</span><span class="track">Dina Lam</span></span>
 </a>
 </div>
-<h3>Acoustic Guitar</h3>
-<div class="sleeves acoustic">
-<a class="sleeve" href="https://www.youtube.com/watch?v=zaatogWE2E4" style="--paper:#ffdc86;--label:#ffba42" aria-label="Watch Daft Punk – Get Lucky (acoustic guitar cover) on YouTube">
-  <span class="ink" aria-hidden="true"><span class="disc"><b>DP</b></span><span class="artist">Daft Punk</span><span class="track">Get Lucky</span><span class="type">Acoustic cover</span></span>
-</a>
-<a class="sleeve" href="https://www.youtube.com/watch?v=lY0GH-WEZHY" style="--paper:#adccff;--label:#7ea7ff" aria-label="Watch Davy Graham – Angi (acoustic guitar cover) on YouTube">
-  <span class="ink" aria-hidden="true"><span class="disc"><b>DG</b></span><span class="artist">Davy Graham</span><span class="track">Angi</span><span class="type">Acoustic cover</span></span>
-</a>
-</div>
-</section>
-<dialog aria-label="Band photograph"><button aria-label="Close photo">×</button><img alt=""></dialog>
+</section><dialog aria-label="Band photograph"><button aria-label="Close photo">×</button><img alt=""></dialog>
 </section>
 
 <section data-category="cv" hidden></section>
